@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cute Game ??</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+
+    /* ?? light pink aesthetic background */
+    background: linear-gradient(135deg, #ffe6f0, #fff5fa);
+}
+
+h1 {
+    margin-top: 80px;
+    color: #333;
+}
+
+button {
+    padding: 15px 25px;
+    font-size: 18px;
+    margin: 10px;
+    cursor: pointer;
+    border: none;
+    border-radius: 12px;
+    transition: 0.2s;
+}
+
+#yes {
+    background: #4CAF50;
+    color: white;
+}
+
+#no {
+    background: #ff4d4d;
+    color: white;
+    position: absolute;
+    left: 55%;
+    top: 55%;
+    transform: translate(-50%, -50%);
+}
+
+#inputBox {
+    margin-top: 20px;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+#game {
+    margin-top: 20px;
+}
+
+#endScreen {
+    display: none;
+    font-size: 30px;
+    margin-top: 100px;
+    color: #333;
+}
+</style>
+</head>
+
+<body>
+
+<div id="game">
+    <h1 id="question">Do you like me? ??</h1>
+
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+
+    <br>
+    <input id="inputBox" placeholder="type yes or no..." />
+</div>
+
+<div id="endScreen">
+    <h1>I knew it, me too ????</h1>
+    
+</div>
+
+<script>
+
+let yesBtn = document.getElementById("yes");
+let noBtn = document.getElementById("no");
+let question = document.getElementById("question");
+let inputBox = document.getElementById("inputBox");
+let game = document.getElementById("game");
+let endScreen = document.getElementById("endScreen");
+
+let yesSize = 18;
+
+// move "No" button safely inside screen
+function moveNo() {
+    let maxX = window.innerWidth - noBtn.offsetWidth - 20;
+    let maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+    let x = Math.random() * maxX;
+    let y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    // YES grows slowly
+    yesSize += 3;
+    yesBtn.style.fontSize = yesSize + "px";
+}
+
+// hover makes it move
+noBtn.addEventListener("mouseenter", moveNo);
+
+// clicking no also reacts
+noBtn.addEventListener("click", function() {
+    question.innerText = "Are you sure? ??";
+    moveNo();
+});
+
+// typing system
+inputBox.addEventListener("input", function() {
+    let val = inputBox.value.toLowerCase().trim();
+
+    if(val === "no") {
+        question.innerText = "Are you sure? ??";
+        moveNo();
+        inputBox.value = "";
+    }
+
+    if(val === "yes") {
+        game.style.display = "none";
+        endScreen.style.display = "block";
+    }
+});
+
+// yes wins
+yesBtn.addEventListener("click", function() {
+    game.style.display = "none";
+    endScreen.style.display = "block";
+});
+
+</script>
+
+</body>
+</html>
